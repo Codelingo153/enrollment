@@ -1,0 +1,129 @@
+{% load static %}
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>{{ student.full_name }} | Online Enrollment System</title>
+    <link rel="stylesheet" href="{% static 'students/style.css' %}">
+</head>
+<body>
+    <header class="topbar">
+        <div class="topbar-inner">
+            <a class="brand" href="{% url 'student_list' %}">
+                <span class="mark">OE</span>
+                <div>
+                    <div class="brand-title">Online Enrollment System</div>
+                    <div class="brand-sub">Student Portal</div>
+                </div>
+            </a>
+            <a class="admin-btn" href="/admin/">Enroll Student</a>
+        </div>
+    </header>
+
+    <main class="page">
+        <a class="back-link" href="{% url 'student_list' %}">&larr; Back to Class List</a>
+
+        <div class="profile-head">
+            {% if student.photo %}
+                <img class="profile-photo" src="{{ student.photo.url }}" alt="{{ student.full_name }}">
+            {% else %}
+                <div class="profile-photo photo-empty">{{ student.first_name|first }}</div>
+            {% endif %}
+
+            <div class="profile-name">
+                <h1>{{ student.first_name }} {{ student.middle_name }} {{ student.last_name }}</h1>
+                <p class="profile-meta">{{ student.student_number }}</p>
+                <p class="profile-meta">{{ student.course }} &middot; {{ student.year_level }} &middot; Section {{ student.section }}</p>
+                <span class="badge {{ student.status }}">{{ student.get_status_display }}</span>
+            </div>
+        </div>
+
+        <div class="info-grid">
+            <section class="info-card">
+                <h2>Personal Info</h2>
+                <div class="row">
+                    <span class="label">First Name</span>
+                    <span class="value">{{ student.first_name }}</span>
+                </div>
+                <div class="row">
+                    <span class="label">Middle Name</span>
+                    <span class="value">{{ student.middle_name|default:"Not provided" }}</span>
+                </div>
+                <div class="row">
+                    <span class="label">Last Name</span>
+                    <span class="value">{{ student.last_name }}</span>
+                </div>
+                <div class="row">
+                    <span class="label">Birthdate</span>
+                    <span class="value">{{ student.birthdate|date:"F j, Y" }}</span>
+                </div>
+                <div class="row">
+                    <span class="label">Sex</span>
+                    <span class="value">{{ student.sex }}</span>
+                </div>
+            </section>
+
+            <section class="info-card">
+                <h2>Contact Info</h2>
+                <div class="row">
+                    <span class="label">Email</span>
+                    <span class="value">{{ student.email|default:"Not provided" }}</span>
+                </div>
+                <div class="row">
+                    <span class="label">Phone</span>
+                    <span class="value">{{ student.phone|default:"Not provided" }}</span>
+                </div>
+                <div class="row">
+                    <span class="label">Address</span>
+                    <span class="value">{{ student.address|default:"Not provided" }}</span>
+                </div>
+            </section>
+
+            <section class="info-card">
+                <h2>Background Info</h2>
+                <div class="row">
+                    <span class="label">Place of Birth</span>
+                    <span class="value">{{ student.place_of_birth|default:"Not provided" }}</span>
+                </div>
+                <div class="row">
+                    <span class="label">Guardian</span>
+                    <span class="value">{{ student.guardian_name|default:"Not provided" }}</span>
+                </div>
+                <div class="row">
+                    <span class="label">Guardian Contact</span>
+                    <span class="value">{{ student.guardian_phone|default:"Not provided" }}</span>
+                </div>
+                <div class="row">
+                    <span class="label">Previous School</span>
+                    <span class="value">{{ student.previous_school|default:"Not provided" }}</span>
+                </div>
+            </section>
+
+            <section class="info-card">
+                <h2>Academic Info</h2>
+                <div class="row">
+                    <span class="label">Student No.</span>
+                    <span class="value">{{ student.student_number }}</span>
+                </div>
+                <div class="row">
+                    <span class="label">Course</span>
+                    <span class="value">{{ student.course }}</span>
+                </div>
+                <div class="row">
+                    <span class="label">Year Level</span>
+                    <span class="value">{{ student.year_level }}</span>
+                </div>
+                <div class="row">
+                    <span class="label">Section</span>
+                    <span class="value">{{ student.section }}</span>
+                </div>
+                <div class="row">
+                    <span class="label">Status</span>
+                    <span class="value">{{ student.get_status_display }}</span>
+                </div>
+            </section>
+        </div>
+    </main>
+</body>
+</html>

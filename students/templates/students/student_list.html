@@ -1,0 +1,71 @@
+{% load static %}
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Class List | Online Enrollment System</title>
+    <link rel="stylesheet" href="{% static 'students/style.css' %}">
+</head>
+<body>
+    <header class="topbar">
+        <div class="topbar-inner">
+            <a class="brand" href="{% url 'student_list' %}">
+                <span class="mark">OE</span>
+                <div>
+                    <div class="brand-title">Online Enrollment System</div>
+                    <div class="brand-sub">Student Portal</div>
+                </div>
+            </a>
+            <a class="admin-btn" href="/admin/">Enroll Student</a>
+        </div>
+    </header>
+
+    <main class="page">
+        <div class="page-head">
+            <h1>Class List</h1>
+            <p>Browse your classmates. Select a row to view their profile and enrollment status.</p>
+        </div>
+
+        <div class="table-wrap">
+            <table>
+                <thead>
+                    <tr>
+                        <th>Student</th>
+                        <th>Student No.</th>
+                        <th>Course</th>
+                        <th>Year</th>
+                        <th>Section</th>
+                        <th>Status</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    {% for student in students %}
+                        <tr class="clickable-row" onclick="window.location='{% url 'student_detail' student.id %}'">
+                            <td>
+                                <div class="student-cell">
+                                    {% if student.photo %}
+                                        <img class="thumb" src="{{ student.photo.url }}" alt="">
+                                    {% else %}
+                                        <div class="thumb thumb-empty">{{ student.first_name|first }}</div>
+                                    {% endif %}
+                                    <a class="student-link" href="{% url 'student_detail' student.id %}">{{ student.last_name }}, {{ student.first_name }}</a>
+                                </div>
+                            </td>
+                            <td>{{ student.student_number }}</td>
+                            <td>{{ student.course }}</td>
+                            <td>{{ student.year_level }}</td>
+                            <td>{{ student.section }}</td>
+                            <td><span class="badge {{ student.status }}">{{ student.get_status_display }}</span></td>
+                        </tr>
+                    {% empty %}
+                        <tr>
+                            <td colspan="6" class="empty-row">No students to show yet.</td>
+                        </tr>
+                    {% endfor %}
+                </tbody>
+            </table>
+        </div>
+    </main>
+</body>
+</html>
